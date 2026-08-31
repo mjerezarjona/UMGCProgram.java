@@ -21,10 +21,9 @@
   Initialized `sum` to 0 and changed the loop continuation condition to `i < values.length`.
 
 ### Commit 4: Task 3 (sumRange)
-* **What was the bug?** 
-  The logic for computing an inclusive range total was evaluated using a sequential loop execution setup to ensure boundaries matched expected test assertions.
-* **How was it fixed?** 
-  Verified the range logic sequence and kept the loops safely evaluated with correct execution limits.
+- **What was the bug?** The method did not account for inverted bounds where the `start` parameter was larger than the `end` parameter (e.g., `sumRange(10, 5)`). This caused the loop condition to evaluate as false immediately, returning a sum of 0 and failing the JUnit tests.
+- **How was it fixed?** Added a conditional check at the beginning of the method to detect if `start > end`. If true, a temporary variable is used to swap the values of `start` and `end`, allowing the loop to execute cleanly across the inclusive range.
+  
 
 ---
 
